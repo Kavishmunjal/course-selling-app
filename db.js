@@ -4,21 +4,22 @@ const Schema = mongoose.Schema;
 const ObjectID = mongoose.Types.ObjectId
 
 
-const usersSchema = Schema({
+
+const usersSchema = new Schema({
     email : {type:String,unique:true},
     password : String,
     firstname : String,
     lastname : String
 });
 
-const adminSchema = Schema({
+const adminSchema = new Schema({
     email : {type:String,unique:true},
     password : String,
     firstname : String,
     lastname : String,
 });
 
-const courseSchema = Schema({
+const courseSchema = new Schema({
  title : String,
 discription : String , 
 price : Number,
@@ -26,15 +27,15 @@ imageURL : String,
 creatorId : ObjectID
 });
 
-const purchaseSchema = Schema({
+const purchaseSchema = new Schema({
 userId : ObjectID,
  courseId : ObjectID
 })
 
-const userModal = mongoose.Model("user", usersSchema);
-const adminModal = mongoose.Model("admin", adminSchema);
-const purchaseModal = mongoose.Model("purchase", purchaseSchema);
-const courseModal = mongoose.Model("course", courseSchema);
+const userModal = mongoose.model("user", usersSchema);
+const adminModal = mongoose.model("admin", adminSchema);
+const purchaseModal = mongoose.model("purchase", purchaseSchema);
+const courseModal = mongoose.model("course", courseSchema);
 
 module.exports={
     userModal,

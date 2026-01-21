@@ -1,5 +1,6 @@
 const {Router} = require("express");
 const adminRouter = Router();
+const {adminModal} = require("../db")
 
 adminRouter.post("/signup" , function(req,res){
 
