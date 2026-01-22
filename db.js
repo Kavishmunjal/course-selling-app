@@ -1,7 +1,7 @@
 const  mongoose  = require("mongoose");
 const course = require("./routes/course");
 const Schema = mongoose.Schema;
-const ObjectID = mongoose.Types.ObjectId
+const ObjectId = mongoose.Types.ObjectId;
 
 
 
@@ -20,16 +20,17 @@ const adminSchema = new Schema({
 });
 
 const courseSchema = new Schema({
- title : String,
-discription : String , 
-price : Number,
-imageURL : String,
-creatorId : ObjectID
+    title: String,
+    description: String,
+    price: Number,
+    imageUrl: String,
+    creatorId: ObjectId
 });
+  
 
 const purchaseSchema = new Schema({
-userId : ObjectID,
- courseId : ObjectID
+userId : ObjectId,
+ courseId : ObjectId
 })
 
 const userModal = mongoose.model("user", usersSchema);

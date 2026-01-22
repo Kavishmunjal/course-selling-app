@@ -94,14 +94,14 @@ else{
 adminRouter.post("/course" ,auth, async function(req,res){
 const adminID= req.userId;
 
-const {titel,discription,price, imageURL ,creatorId} = req.body;
+const {title,description,price, imageURL ,creatorId} = req.body;
 
  const course = await courseModal.create({
-    titel:titel,
-    discription:discription,
+    title :title,
+    description: description,
     price:price,
     imageURL : imageURL,
-    adminID : creatorId
+    creatorId : adminID
  })
 
 res.json({
@@ -113,16 +113,16 @@ res.json({
 });  
 
 adminRouter.put("/course" ,auth, async function(req,res){
-  const adminID = req.userID;
-  const {titel , discription,price,imageURL,courseId} = req.body;
+  const adminID = req.userId;
+  const {title , description,price,imageURL,courseId} = req.body;
 
   await  courseModal.updateOne({
      _id : courseId,
      creatorId : adminID,
   },{
-    titel: titel,
+    titel: title,
     price : price,
-    discription: discription,
+    description: description,
     imageURL: imageURL,
 
   })
@@ -140,6 +140,7 @@ const adminID = req.userId;
 const courses = await courseModal.find({  
     creatorId : adminID
  })
+ 
 
  res.json({
    message :"your all courses",
