@@ -3,7 +3,7 @@ const { default: mongoose } = require("mongoose");
 const userRouter = Router();
 const {userModal}= require("../db")
 const jwt = require("jsonwebtoken")
-const jwt_secret = "123456"
+
 const bcrypt = require("bcrypt");
 const {z} = require("zod")
 
@@ -14,7 +14,7 @@ userRouter.post("/signup" , async function(req,res){
         firstname : z.string().min(3).max(100),
         lastname : z.string(),
     })
-    const parsedata = requirebody.safeParse(req.body);
+    const parsedata = requireBody.safeParse(req.body);
     if(!parsedata.success){
       res.json({
         message : "incorrect format",
@@ -43,22 +43,23 @@ res.json({
 
 });
 
-userRouter.post("/login" , function(req,res){
+userRouter.post("/login" , async function(req,res){
 const email = req.body.email;
 const password = req.body.password;
 
 
 
-const userinfo = userModal.findOne({
+const userinfo = await userModal.findOne({
     email : email,
+    password: password
 })
 
-const passwordMatch = bcrypt.compare(password , userinfo.password)
+const passwordMatch = await bcrypt.compare(password , userinfo.password);
 
 if(passwordMatch){
     const token = jwt.sign({
-        email
-    }, jwt_secret)
+        id: userinfo._id
+    }, process.env.jwt_secret)
 
     res.json({
         token : token
@@ -76,11 +77,11 @@ else{
 function auth(req,res,next){
 const token = req.headers.token;
 
-const userDecorded = jwt.verify(token, jwt_secret);
+const userDecorded = jwt.verify(token, process.env.jwt_secret);
 
 
 if(userDecorded){
-    req.userId = userDecorded._id
+    req.userId = userDecorded.id
     next();
 }
 else{
