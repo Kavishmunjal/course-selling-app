@@ -1,7 +1,7 @@
 const {Router} = require("express");
 const { default: mongoose } = require("mongoose");
 const userRouter = Router();
-const {userModal}= require("../db")
+const {userModal, purchaseModal}= require("../db")
 const jwt = require("jsonwebtoken")
 
 const bcrypt = require("bcrypt");
@@ -93,11 +93,31 @@ else{
 
 
 
-userRouter.get("/purchases" ,auth , function(req,res){
+userRouter.get("/purchases" ,auth , async function(req,res){
+    const userId = req.userId;
 
+    const purchases = await purchaseModel.find({
+        userId,
+    });
+
+    let purchasedCourseIds = [];
+
+    for (let i = 0; i<purchases.length;i++){ 
+        purchasedCourseIds.push(purchases[i].courseId)
+    }
+
+    const coursesData = await courseModel.find({
+        _id: { $in: purchasedCourseIds }
+    })
+
+    res.json({
+        purchases,
+        coursesData
+    })
 
 })
 
 module.exports = {
     userRouter : userRouter,
+    auth : auth
 }
